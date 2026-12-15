@@ -1,0 +1,25 @@
+taxon,study_id,pdf_page,show_when,point,applies_to,site_types
+Avicennia marina,LOMA2017,17,any,Seafront survival is higher for nursery-reared seedlings than for propagules.,seafront sites (Loma et al. 2017),fringe
+Avicennia,LOMA2017,20,any,"Collect wildings not more than 40 cm high, with at least 6 leaves for Avicennia spp., using a shovel or digging blade and keeping soil attached to the roots.",Avicennia spp.,any
+Avicennia,LOMA2017,20,any,Smaller wildings (10-20 cm) need 3-12 months of nursery conditioning until they reach 30 cm and stems are hardened.,wildings collected for planting,any
+Avicennia marina,LOMA2017,36,any,"Algae choke and weigh down seedlings, causing breakage, specifically in A. marina (not S. alba).",sites with filamentous algae (frequent near fishponds; peak in summer),algae
+Avicennia marina,PRIMAVERA2008,9,low,"Iloilo River A. marina survival was about 50% at 6 months and below 10% after 1.5 years, mostly due to frequent tidal flooding; survivors were mostly in the upper row.",two small projects in Iloilo province,low
+Avicennia,SAMSON2008,6,fringe,"If planting along the seaward edge, plant pneumatophore-producing, seafront-adapted taxa (e.g. Avicennia, Sonneratia) before other species.","seaward-edge planting, framed as possibly needed because of competing land uses, not as the preferred option",fringe
+Sonneratia alba,LOMA2017,17,any,Seafront survival is higher for nursery-reared seedlings than for propagules.,seafront sites (Loma et al. 2017),fringe
+Sonneratia alba,LOMA2017,36,any,Plant S. alba (pagatpat) where filamentous algae are a problem.,sites with filamentous algae (frequent near fishponds; peak in summer),algae
+Sonneratia alba,LOMA2017,36,any,Plant pagatpat (S. alba) seedlings in areas prone to barnacle infestation.,areas prone to barnacle infestation,barnacles
+Sonneratia,SAMSON2008,6,fringe,"If planting along the seaward edge, plant pneumatophore-producing, seafront-adapted taxa (e.g. Avicennia, Sonneratia) before other species.","seaward-edge planting, framed as possibly needed because of competing land uses, not as the preferred option",fringe
+Sonneratia,PRIMAVERA2008,5,any,"Sonneratia and nipa planted in their natural habitats in Gingoog Bay, Misamis Oriental, had 85% survival.","planting in the species' natural habitat (Gingoog Bay, Philippines)",any
+Nypa fruticans,PRIMAVERA2008,5,any,"Sonneratia and nipa planted in their natural habitats in Gingoog Bay, Misamis Oriental, had 85% survival.","planting in the species' natural habitat (Gingoog Bay, Philippines)",any
+Rhizophora,PRIMAVERA2008,10,any,Rhizophora suit protected zones behind the S. alba-A. marina zone or along muddy tidal rivers and creeks; hence high mortality where planted elsewhere.,Philippine planting programs reviewed to 2008,any
+Rhizophora,PRIMAVERA2008,5,fringe,"Rhizophora cannot withstand wave action: only 10% survived in open seaward sites in Calauag Bay, Quezon.","open seaward plantings (Calauag Bay, Philippines)",fringe
+Rhizophora,SAMSON2008,2,low,"In the low intertidal zone, seedlings may drown during prolonged submergence and are colonized by oysters and barnacles.",plantations already in the low intertidal zone,low
+Rhizophora,SAMSON2008,3,low,Rhizophora surviving at low intertidal seafronts would barely reach 3 m height in the first 10 years; at the high intertidal zone growth is 2-3 times as much.,"young, mostly planted trees in six Philippine study areas",low
+Rhizophora,LOMA2017,35,any,Rhizophora spp. (bakhaw) are more prone to barnacle infestation than S. alba (pagatpat) or A. marina (bungalon/piapi).,Philippine planting sites (Loma et al. 2017),any
+Rhizophora,LOMA2017,22,any,"Store in a shady, cool and dry place and plant within 1 week to 1 month depending on species.",storage time depends on species; the manual gives no per-species times,any
+Rhizophora,SAMSON2008,7,any,DENR recommends 1 m spacing between seedlings; in many sites 2-5 seedlings were planted together on one spot as redundancy (note 18).,Philippine Rhizophora plantings,any
+Rhizophora apiculata,LOMA2017,26,any,"Seafront, outer abandoned ponds and muddy portions of ponds: use bigger seedlings, at least 50 cm to 1-1.5 m high.","seafront, outer abandoned ponds and muddy portions of ponds (Loma et al. 2017)",fringe;pond
+Rhizophora apiculata,LOMA2017,26,any,Nearby wildings may be directly planted in abandoned ponds and for enrichment planting of inner seafront sites protected from wave action.,abandoned ponds; enrichment planting of inner seafront sites protected from wave action,pond
+Rhizophora stylosa,PRIMAVERA2008,3,any,Bakhaw R. stylosa was preferred because of its high survival when planted in upper intertidal sites.,upper intertidal sites (Bohol case),high
+Ceriops tagal,PRIMAVERA2004,101,any,"In Naisud, Ibajay, Aklan, a small C. tagal plantation has been maintained for over 20 years by planting propagules and cutting alternate sections once trees are 5-6 m tall.","one site (Naisud, Ibajay, Aklan)",any
+Lumnitzera racemosa,PRIMAVERA2004,66,any,It is also planted along dikes of fishponds.,fishpond dikes,pond

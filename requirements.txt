@@ -4,3 +4,5 @@ pydantic==2.14.3
 langgraph==1.2.22
 langchain-google-genai==4.5.0
 python-dotenv==1.2.4
+numpy==2.5.2
+pandas==3.0.6

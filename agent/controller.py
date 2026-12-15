@@ -1,6 +1,7 @@
 """Ask the model what to do next. Only the workflow executes tools."""
 
 import json
+import logging
 import os
 from functools import lru_cache
 
@@ -9,18 +10,41 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 from agent.prompt import SYSTEM_PROMPT
 from tools.registry import TOOLS
 
+logger = logging.getLogger(__name__)
 
-@lru_cache(maxsize=1)
-def model():
-    key = os.getenv("GEMINI_API_KEY", "").strip()
-    if not key:
-        raise ValueError("Set GEMINI_API_KEY in .env.")
+
+def api_keys():
+    """Keys 1 then 2 (slot empty or 1). Slot 2 or 3 uses only that key; key 3 is a reserve."""
+    slot = os.getenv("GEMINI_KEY_SLOT", "").strip()
+    keys = (os.getenv(f"GEMINI_API_KEY_{n}", "").strip() for n in (["1", "2"] if slot in ("", "1") else [slot]))
+    return [key for key in keys if key]
+
+
+def key_problem(error):
+    """True when another key could still work: quota used up, or this key rejected."""
+    code = getattr(error.__cause__, "code", None)
+    return code in (401, 403, 429) or "API_KEY_INVALID" in str(error)
+
+
+def ask(messages):
+    keys = api_keys()
+    for number, key in enumerate(keys, start=1):
+        try:
+            return model(key).invoke(messages)
+        except Exception as error:
+            if number == len(keys) or not key_problem(error):
+                raise
+            logger.warning("Gemini key unavailable (%s); trying the next one", type(error).__name__)
+
+
+@lru_cache(maxsize=3)
+def model(key):
     llm = ChatGoogleGenerativeAI(
-        model=os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite"),
+        model=os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"),
         api_key=key,
         max_retries=0,
         timeout=25,
-        max_output_tokens=800,
+        max_output_tokens=1500,
     )
     if TOOLS:
         return llm.bind_tools([tool.declaration(name) for name, tool in TOOLS.items()])
@@ -29,12 +53,12 @@ def model():
 
 def choose(state):
     # Keep the page usable while you configure your project.
-    if not SYSTEM_PROMPT.strip() or not os.getenv("GEMINI_API_KEY", "").strip():
-        return {"answer": "Set your project instructions in agent/prompt.py and add your Gemini key to .env to begin."}
+    if not api_keys():
+        return {"answer": "Add your Gemini key (GEMINI_API_KEY_1) to .env, then restart the server."}
 
     # The model sees a bounded snapshot. Observations belong to this turn only.
-    data = {key: state[key] for key in ("query", "history", "observations")}
-    response = model().invoke([
+    data = {key: state[key] for key in ("query", "history", "site", "observations")}
+    response = ask([
         ("system", SYSTEM_PROMPT),
         ("human", json.dumps(data, ensure_ascii=False)),
     ])

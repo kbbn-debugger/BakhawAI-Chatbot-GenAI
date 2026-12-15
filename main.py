@@ -12,11 +12,11 @@ from pydantic import BaseModel, ConfigDict, Field
 ROOT = Path(__file__).resolve().parent
 load_dotenv(ROOT / ".env")
 
+from agent.controller import api_keys
 from agent.memory import open_conversation
-from agent.prompt import SYSTEM_PROMPT
 from agent.workflow import reply
 
-app = FastAPI(title="DS314 Chatbot Starter")
+app = FastAPI(title="BakhawAI")
 app.mount("/web", StaticFiles(directory=ROOT / "web"), name="web")
 COOKIE = "ds314_session"
 
@@ -47,25 +47,24 @@ def home():
 def session(request: Request, response: Response):
     conversation = browser_chat(request, response)
     with conversation.lock:
-        configured = bool(SYSTEM_PROMPT.strip() and os.getenv("GEMINI_API_KEY", "").strip())
-        return {"configured": configured, "messages": list(conversation.messages)}
+        return {"configured": bool(api_keys()), "messages": list(conversation.messages), "site": conversation.site}
 
 
 @app.post("/api/reset")
 def reset(request: Request, response: Response):
     browser_chat(request, response, reset=True)
-    return {"messages": []}
+    return {"messages": [], "site": {}}
 
 
 @app.post("/api/chat")
 def chat(body: ChatInput, request: Request, response: Response):
-    # TODO: Apply limits and access rules that fit your audience before exposing
-    # tools that read private data, change records, or use paid services.
+    # All tools are read-only calculations on public data; length is capped by ChatInput.
     conversation = browser_chat(request, response)
     if not conversation.lock.acquire(blocking=False):
         raise HTTPException(409, "Please wait for your previous message to finish.")
     try:
-        result = reply(body.message, list(conversation.messages))
+        result = reply(body.message, list(conversation.messages), conversation.site)
+        conversation.site = result["site"]
         conversation.remember(body.message, result["answer"])
         return result
     finally:

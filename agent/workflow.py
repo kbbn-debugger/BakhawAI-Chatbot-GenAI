@@ -17,6 +17,7 @@ logger = logging.getLogger(__name__)
 class State(TypedDict):
     query: str
     history: list[dict]
+    site: dict
     observations: list[dict]
     decision: dict
     steps: int
@@ -37,6 +38,7 @@ def decide(state):
 
 def execute_tool(state):
     decision = state["decision"]
+    site = state["site"]
     name = decision["tool"]
     tool = TOOLS.get(name)
     if tool is None:
@@ -44,8 +46,16 @@ def execute_tool(state):
     else:
         try:
             args = tool.inputs.model_validate(decision["args"])
-            result = tool.run(**args.model_dump())
-            # TODO: Make each custom tool return only the small result the model needs.
+            values = args.model_dump()
+            if name == "recommend_species":
+                if values.pop("new_site"):
+                    site = {}
+                # Fill in conditions the user gave earlier; new values replace old ones.
+                values = {key: site.get(key) if value is None else value for key, value in values.items()}
+            result = tool.run(**values)
+            if name == "recommend_species" and result["status"] in ("ok", "no_match"):
+                site = {**site, **result["site_used"]}
+                site["last_recommended"] = [item["species"] for item in result.get("species", [])]
             if len(json.dumps(result, ensure_ascii=False)) > 4000:
                 result = {"status": "error", "detail": "The tool result is too large. Narrow the request."}
         except ValidationError:
@@ -53,12 +63,10 @@ def execute_tool(state):
         except Exception as error:
             logger.warning("Tool %s failed (%s)", name, type(error).__name__)
             result = {"status": "error", "detail": "The tool failed. Try a different request."}
-    return {"observations": state["observations"] + [{"tool": name, "result": result}]}
+    return {"observations": state["observations"] + [{"tool": name, "result": result}], "site": site}
 
 
 def next_step(state):
-    # TODO: If your project needs a new route, add it here and explain it in
-    # your diagram. Keep a stopping condition for every route.
     return "finish" if state["answer"] else "tool"
 
 
@@ -71,13 +79,18 @@ builder.add_edge("tool", "decide")
 graph = builder.compile()
 
 
-def reply(query, history):
+def reply(query, history, site=None):
     result = graph.invoke({
         "query": query,
         "history": history,
+        "site": dict(site or {}),
         "observations": [],
         "decision": {},
         "steps": 0,
         "answer": "",
     })
-    return {"answer": result["answer"][:4000], "tools": [item["tool"] for item in result["observations"]]}
+    return {
+        "answer": result["answer"][:4000],
+        "tools": [item["tool"] for item in result["observations"]],
+        "site": result["site"],
+    }

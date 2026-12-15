@@ -13,6 +13,8 @@ IDLE_SECONDS = 3600
 @dataclass
 class Conversation:
     messages: list[dict] = field(default_factory=list)
+    # Site conditions and last recommendations: kept even after old messages drop out of the window.
+    site: dict = field(default_factory=dict)
     touched: float = field(default_factory=monotonic)
     lock: Lock = field(default_factory=Lock)
 
@@ -21,8 +23,6 @@ class Conversation:
             {"role": "user", "content": user},
             {"role": "assistant", "content": reply[:1500]},
         ])
-        # TODO: Decide which earlier information your use case needs and how
-        # to keep it small. Test a follow-up and a new conversation.
         del self.messages[:-HISTORY_MESSAGES]
 
 

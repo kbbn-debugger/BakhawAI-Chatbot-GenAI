@@ -52,7 +52,8 @@ class SeedlingInput(Inputs):
 
 TOOLS: dict[str, Tool] = {
     "search_knowledge": Tool(
-        "Search the cited species profiles. Use for facts about a mangrove species or its ecology.",
+        "Search the cited species profiles and general mangrove notes. Use for facts about a species, ecology, "
+        "zonation, threats, site assessment, restoration practice and why plantings fail.",
         SearchInput, search_knowledge),
     "recommend_species": Tool(
         "Rank mangrove species for a planting site. Use when asked what to plant or whether a site suits species. "

@@ -51,6 +51,11 @@ def model(key):
     return llm
 
 
+# The system prompt alone lost to an earlier Filipino turn in history, so the rule is repeated next to the query.
+LANGUAGE_REMINDER = ("\n\nWrite your reply in the language of the message below, whatever language history is in. "
+                     "If the message is in English, reply in English.\nMessage: ")
+
+
 def choose(state):
     # Keep the page usable while you configure your project.
     if not api_keys():
@@ -60,7 +65,7 @@ def choose(state):
     data = {key: state[key] for key in ("query", "history", "site", "observations")}
     response = ask([
         ("system", SYSTEM_PROMPT),
-        ("human", json.dumps(data, ensure_ascii=False)),
+        ("human", json.dumps(data, ensure_ascii=False) + LANGUAGE_REMINDER + json.dumps(state["query"], ensure_ascii=False)),
     ])
     if response.tool_calls:
         # The graph runs one action per decision and sends its result back.

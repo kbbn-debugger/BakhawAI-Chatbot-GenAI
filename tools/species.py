@@ -115,7 +115,7 @@ def planting_guide(species):
     rows = [row for row in read_csv("planting_guidance.csv") if normalize(row["taxon"]) in wanted]
     if not rows:
         return {"status": "no_evidence", "species": matches,
-                "detail": "No checked planting points for this species. Search the knowledge base."}
+                "detail": "No checked planting points for this species. Call search_knowledge now, before answering."}
     return {
         "status": "ok",
         "species": matches,

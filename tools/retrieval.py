@@ -1,4 +1,4 @@
-"""Keyword (BM25) search over the species profiles in knowledge/species/."""
+"""Keyword (BM25) search over knowledge/species/ (profiles) and knowledge/general/ (restoration notes)."""
 
 import math
 import re
@@ -8,7 +8,8 @@ from pathlib import Path
 
 from tools.species import resolve
 
-KNOWLEDGE = Path(__file__).resolve().parents[1] / "knowledge" / "species"
+KNOWLEDGE = Path(__file__).resolve().parents[1] / "knowledge"
+GENERAL = {"mangrove_general_guideline": "Restoration guideline", "mangrove_general_knowledge": "General knowledge"}
 PASSAGE_CHARS = 1100
 TOP = 3
 STOP = set("a an and are as at be by can do does for from how i in is it my of on or should that the this to "
@@ -47,14 +48,14 @@ def split(body):
 @lru_cache(maxsize=1)
 def passages():
     found = []
-    for path in sorted(KNOWLEDGE.glob("*.md")):
-        species = path.stem.replace("_", " ").replace("gymnorhiza", "gymnorrhiza")
+    for path in sorted(KNOWLEDGE.glob("*/*.md")):
+        species = GENERAL.get(path.stem) or path.stem.replace("_", " ").replace("gymnorhiza", "gymnorrhiza")
         for block in re.split(r"^(?=##+ )", path.read_text(encoding="utf-8"), flags=re.M):
             heading, _, body = block.partition("\n")
             if not heading.startswith("##") or "References" in heading:
                 continue
             section = heading.lstrip("# ")
-            for text in split(label_summaries(body)):
+            for text in split(label_summaries(body.replace("*", ""))):  # the chat shows asterisks as typed
                 if text:
                     found.append({"species": species, "section": section, "text": text,
                                   "counts": Counter(words(f"{section} {text}"))})
@@ -67,7 +68,7 @@ def search(query, species=""):
     name_words = {w for name in chosen for w in words(name)} | set(words(species))
     terms = [t for t in dict.fromkeys(words(query)) if t not in name_words]
     everything = passages()
-    pool = [p for p in everything if not chosen or p["species"] in chosen]
+    pool = [p for p in everything if not chosen or p["species"] in chosen or p["species"] in GENERAL.values()]
     if not pool:
         return []
     if not terms:
@@ -84,7 +85,15 @@ def search(query, species=""):
         length = 0.25 + 0.75 * p["counts"].total() / average
         scored.append((sum(idf[t] * p["counts"][t] * 2.2 / (p["counts"][t] + 1.2 * length) for t in hits), p))
     scored.sort(key=lambda item: item[0], reverse=True)
-    return [{key: p[key] for key in ("species", "section", "text")} for _, p in scored[:TOP]]
+    best = [p for _, p in scored]
+    general = [p for p in best if p["species"] in GENERAL.values()]
+    if chosen:
+        # A question about a species is answered by its profile; leave room for one general passage at most.
+        best = [p for p in best if p not in general[1:]]
+    else:
+        # A general question goes to the general notes first; 30 look-alike profiles would otherwise crowd them out.
+        best = general[:2] + [p for p in best if p not in general[:2]]
+    return [{key: p[key] for key in ("species", "section", "text")} for p in best[:TOP]]
 
 
 def search_knowledge(query, species=""):

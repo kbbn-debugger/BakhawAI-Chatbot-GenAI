@@ -3,27 +3,57 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- TODO: Add your project name and describe the actual service below. -->
-  <title>Your Project Name</title>
+  <title>BakhawAI: mangrove planting guide</title>
+  <link rel="icon" href="/web/logo.png">
   <link rel="stylesheet" href="/web/style.css">
   <script src="/web/chat.js" defer></script>
 </head>
 <body>
-  <main>
-    <header>
-      <div>
-        <h1>Your Project Name</h1>
-        <p>Describe what your chatbot helps users do.</p>
-      </div>
-      <button type="button" id="reset" disabled>New conversation</button>
-    </header>
-    <p id="status" role="status">Connecting…</p>
-    <section id="messages" aria-label="Conversation" aria-live="polite"></section>
-    <form id="chat">
-      <label for="message">Your message</label>
-      <textarea id="message" rows="2" maxlength="1500" required></textarea>
-      <button id="send" disabled>Send</button>
-    </form>
-  </main>
+  <header>
+    <span class="logo"><img src="/web/logo.png" alt=""></span>
+    <div class="title">
+      <h1>BakhawAI</h1>
+      <p>Pick the right mangrove for the right site, with sources.</p>
+    </div>
+    <ul class="badges" aria-label="Sustainable Development Goals">
+      <li class="sdg15">SDG 15: Life on Land</li>
+      <li class="sdg14">SDG 14: Life Below Water</li>
+      <li class="sdg13">SDG 13: Climate Action</li>
+    </ul>
+    <button type="button" id="reset" disabled>New conversation</button>
+  </header>
+
+  <div class="layout">
+    <aside>
+      <details id="sidebar" open>
+        <summary>Questions and species</summary>
+        <h2>Try asking</h2>
+        <div id="examples">
+          <button type="button">My site is soft mud in the low tide zone, salinity 20 ppt. What should I plant?</button>
+          <button type="button">How do I plant bakhaw?</button>
+          <button type="button">How many seedlings do I need for half a hectare?</button>
+        </div>
+        <h2>Species (<span id="count"></span>)</h2>
+        <input type="search" id="search" placeholder="Search species" aria-label="Search species">
+        <ul id="species"></ul>
+      </details>
+    </aside>
+
+    <main>
+      <section id="messages" aria-label="Conversation" aria-live="polite"></section>
+      <p id="site" hidden></p>
+      <p id="status" role="status">Connecting…</p>
+      <form id="chat">
+        <label for="message" class="hidden-label">Your message</label>
+        <textarea id="message" rows="2" maxlength="1500" placeholder="Ask about your site" required></textarea>
+        <button id="send" disabled>Send</button>
+      </form>
+    </main>
+  </div>
+
+  <footer>
+    Research-based guidance, not a site survey or permit. Check with your DENR or local environment office before
+    planting. Your messages are sent to Google Gemini; do not include personal information.
+  </footer>
 </body>
 </html>

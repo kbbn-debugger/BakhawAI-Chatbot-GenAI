@@ -1,19 +1,68 @@
-/* TODO: Customize the colors and typography for your audience and brand. */
+/* BakhawAI: dark mangrove greens around a light chat area. */
 :root {
+  --deepest: #0f2e23;
+  --deep: #163f31;
+  --green: #215746;
+  --mist: #bcd8ca;
+  --line: #c8dbd1;
   font: 16px/1.5 system-ui, sans-serif;
-  color: #18302c;
-  background: #f0f5f2;
+  color: #14261f;
+  background: #eef4f0;
 }
-body { margin: 0; padding: 1rem; }
-main { max-width: 44rem; margin: 3rem auto; }
-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
-h1 { margin: 0; font-size: clamp(1.6rem, 5vw, 2.3rem); }
-header p { margin: .25rem 0; }
-#status { min-height: 1.5em; color: #395b54; }
-article { border: 1px solid #c8dbd1; background: white; padding: .7rem .9rem; margin: .6rem 0; white-space: pre-wrap; overflow-wrap: anywhere; }
-article.user { background: #dcece5; }
-form { display: grid; gap: .5rem; margin-top: 1.2rem; }
-textarea, button { font: inherit; }
-textarea { padding: .6rem; border: 1px solid #53786d; border-radius: .3rem; }
-button { width: fit-content; padding: .45rem .8rem; border: 0; border-radius: .3rem; background: #215746; color: white; cursor: pointer; }
+* { box-sizing: border-box; }
+body { margin: 0; height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+
+header { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; padding: .7rem 1.2rem; background: var(--deepest); color: white; }
+.logo { width: 2.6rem; height: 2.6rem; border-radius: .6rem; overflow: hidden; flex: none; }
+.logo img { width: 100%; height: 100%; transform: scale(1.27); }
+.title { flex: 1; min-width: 12rem; }
+h1 { margin: 0; font-size: 1.35rem; line-height: 1.2; }
+.title p { margin: 0; font-size: .85rem; color: var(--mist); }
+/* Official UN goal colors; the main goal is the larger badge. Text colors chosen for contrast. */
+.badges { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin: 0; padding: 0; list-style: none; }
+.badges li { border-radius: 99px; padding: .1rem .6rem; font-size: .68rem; }
+.badges .sdg15 { background: #56c02b; color: #08221a; font-size: .85rem; font-weight: 600; padding: .2rem .8rem; }
+.badges .sdg14 { background: #0a97d9; color: #08221a; }
+.badges .sdg13 { background: #3f7e44; color: white; }
+
+.layout { display: grid; grid-template-columns: 17rem minmax(0, 1fr); min-height: 0; }
+aside { background: var(--deep); color: #e4f1ea; padding: 1rem; overflow-y: auto; font-size: .9rem; scrollbar-color: #5d8d78 transparent; }
+summary { display: none; cursor: pointer; font-weight: 600; }
+h2 { margin: 0 0 .5rem; font-size: .9rem; color: var(--mist); }
+#examples { display: grid; gap: .4rem; margin-bottom: 1.2rem; }
+#search { width: 100%; margin-bottom: .4rem; padding: .35rem .6rem; font: inherit; color: white; background: transparent; border: 1px solid #5d8d78; border-radius: .4rem; }
+#search::placeholder { color: var(--mist); }
+#species { list-style: none; margin: 0; padding: 0; }
+#species button { width: 100%; padding: .2rem .4rem; background: transparent; font-style: italic; }
+
+main { display: flex; flex-direction: column; min-width: 0; min-height: 0; width: 100%; max-width: 54rem; margin: 0 auto; padding: 0 1.2rem .8rem; }
+#messages { flex: 1; overflow-y: auto; display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; padding: 1rem 0; }
+#messages:empty::before { content: "Tell me about your site, or pick a question or species to start."; margin: auto; text-align: center; color: #47665a; }
+article { max-width: 85%; flex: none; background: white; border: 1px solid var(--line); border-radius: 1rem 1rem 1rem .25rem; padding: .6rem .9rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+article.user { align-self: flex-end; background: var(--green); border-color: var(--green); color: white; border-radius: 1rem 1rem .25rem 1rem; }
+article.thinking { color: #47665a; font-style: italic; }
+.used { margin: -.25rem 0 0 .3rem; font-size: .75rem; color: #47665a; }
+#site, #status { margin: 0 0 .3rem; font-size: .8rem; color: var(--green); }
+form { display: flex; gap: .5rem; align-items: flex-end; }
+textarea { flex: 1; min-width: 0; resize: vertical; font: inherit; padding: .6rem .8rem; border: 1px solid #53786d; border-radius: .6rem; }
+.hidden-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+button { font: inherit; padding: .45rem .8rem; border: 0; border-radius: .5rem; background: var(--green); color: white; cursor: pointer; text-align: left; }
 button:disabled { opacity: .55; cursor: default; }
+button:hover:not(:disabled), #species button:hover { background: #2d6f5a; }
+:focus-visible { outline: 3px solid #8fd0b2; outline-offset: 1px; }
+#send { background: var(--deepest); padding: .65rem 1.2rem; }
+#reset { border: 1px solid #7fae98; background: transparent; font-size: .85rem; }
+
+footer { background: var(--deepest); color: var(--mist); padding: .45rem 1.2rem; font-size: .7rem; text-align: center; }
+
+@media (max-width: 45rem) {
+  body { height: auto; min-height: 100dvh; }
+  .layout { display: flex; flex-direction: column; }
+  aside { overflow: visible; }
+  summary { display: list-item; }
+  details[open] summary { margin-bottom: .8rem; }
+  #species { max-height: 14rem; overflow-y: auto; }
+  main { flex: 1; }
+  #messages { overflow: visible; }
+}

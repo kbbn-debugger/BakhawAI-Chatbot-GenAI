@@ -3,8 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- TODO: Add your project name and describe the actual service below. -->
-  <title>Your Project Name</title>
+  <title>BakhawAI: mangrove planting guide</title>
   <link rel="stylesheet" href="/web/style.css">
   <script src="/web/chat.js" defer></script>
 </head>
@@ -12,18 +11,26 @@
   <main>
     <header>
       <div>
-        <h1>Your Project Name</h1>
-        <p>Describe what your chatbot helps users do.</p>
+        <h1>BakhawAI</h1>
+        <p>Pick the right mangrove for the right site, with sources. Supports SDG 14: Life Below Water.</p>
       </div>
       <button type="button" id="reset" disabled>New conversation</button>
     </header>
     <p id="status" role="status">Connecting…</p>
+    <p id="site" hidden></p>
+    <div id="examples" aria-label="Example questions">
+      <button type="button">My site is soft mud in the low tide zone, salinity 20 ppt. What should I plant?</button>
+      <button type="button">How do I plant bakhaw?</button>
+      <button type="button">How many seedlings do I need for half a hectare?</button>
+    </div>
     <section id="messages" aria-label="Conversation" aria-live="polite"></section>
     <form id="chat">
       <label for="message">Your message</label>
       <textarea id="message" rows="2" maxlength="1500" required></textarea>
       <button id="send" disabled>Send</button>
     </form>
+    <footer>Research-based guidance, not a site survey or permit. Check with your DENR or local environment office
+      before planting. Your messages are sent to Google Gemini; do not include personal information.</footer>
   </main>
 </body>
 </html>

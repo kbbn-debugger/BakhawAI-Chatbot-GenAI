@@ -1,4 +1,4 @@
-/* TODO: Customize the colors and typography for your audience and brand. */
+/* BakhawAI: mangrove greens on a pale water background. */
 :root {
   font: 16px/1.5 system-ui, sans-serif;
   color: #18302c;
@@ -17,3 +17,8 @@ textarea, button { font: inherit; }
 textarea { padding: .6rem; border: 1px solid #53786d; border-radius: .3rem; }
 button { width: fit-content; padding: .45rem .8rem; border: 0; border-radius: .3rem; background: #215746; color: white; cursor: pointer; }
 button:disabled { opacity: .55; cursor: default; }
+h1::before { content: "\1F331  "; }
+#examples { display: flex; flex-wrap: wrap; gap: .4rem; }
+#examples button { background: white; color: #215746; border: 1px solid #53786d; text-align: left; }
+#site { font-size: .9rem; color: #215746; }
+footer { margin-top: 1.5rem; font-size: .8rem; color: #395b54; }

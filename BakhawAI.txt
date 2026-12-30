@@ -1,0 +1,6 @@
+Kevin Lloyd B. Baul
+Jason Ray de Guia
+
+GitHub repository link: https://github.com/kbbn-debugger/BakhawAI-Chatbot-GenAI.git
+
+Render app link: https://bakhawai-chatbot.onrender.com
